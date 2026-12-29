@@ -1,15 +1,186 @@
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:grid;place-items:center;padding:24px;background:#f3f6fb;color:#172554;font-family:Inter,Arial,sans-serif}
-.clock-page{width:min(720px,100%)}
-.back-link{display:inline-block;margin-bottom:18px;color:#2563eb;font-weight:600}
-.clock-card{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:55px 25px;text-align:center;box-shadow:0 18px 50px #0f172a12}
-.eyebrow{font-size:.75rem;letter-spacing:3px;font-weight:700;color:#2563eb}
-h1{margin:12px 0 25px;font-size:clamp(1.6rem,5vw,2.5rem)}
-.time-row{display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap}
-#clock{font-family:Consolas,monospace;font-size:clamp(2.8rem,10vw,5.5rem);font-weight:700;letter-spacing:2px;font-variant-numeric:tabular-nums}
-#period{color:#2563eb;font-weight:700;font-size:1.2rem}
-#date{margin-top:18px;color:#64748b;font-size:1rem}
-.clock-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin:28px 0}
-select{padding:9px 13px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#334155}
-h3{color:#64748b;font-weight:500;font-size:1rem}
-@media(max-width:480px){.clock-card{padding:38px 12px}#clock{letter-spacing:0}}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #0B1120;
+    --card: #151F32;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --blue: #3B82F6;
+    --accent: #38BDF8;
+    --line: #293950;
+}
+
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 50% 15%, #1E3A5F 0, transparent 40%),
+        var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+}
+
+
+.clock-page {
+    width: min(720px, 100%);
+}
+
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--accent);
+    font-weight: 600;
+    transition: .3s;
+}
+
+.back-link:hover {
+    color: white;
+    transform: translateX(-4px);
+}
+
+.clock-card {
+    background: linear-gradient(
+        145deg,
+        #192942,
+        #111C30
+    );
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 55px 25px;
+    text-align: center;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, .35),
+        0 0 30px rgba(59, 130, 246, .07);
+    transition: .3s;
+}
+
+.clock-card:hover {
+    border-color: #3B82F6;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, .4),
+        0 0 35px rgba(59, 130, 246, .12);
+}
+
+.eyebrow {
+    font-size: .75rem;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+h1 {
+    margin: 12px 0 25px;
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
+    color: var(--text);
+    font-weight: 700;
+}
+
+
+.time-row {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#clock {
+    font-family: Consolas, monospace;
+    font-size: clamp(2.8rem, 10vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+    color: #60A5FA;
+    text-shadow: 0 0 20px rgba(59, 130, 246, .18);
+}
+
+#period {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* ==============================
+   DATE
+============================== */
+
+#date {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 1rem;
+    letter-spacing: .5px;
+}
+
+/* ==============================
+   CLOCK CONTROLS
+============================== */
+
+.clock-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+select {
+    padding: 11px 15px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    background: #0B1425;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: .3s;
+}
+
+select:hover,
+select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .12);
+}
+
+/* ==============================
+   FOOTER TEXT
+============================== */
+
+h3 {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media(max-width:480px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .clock-card {
+        padding: 38px 12px;
+        border-radius: 16px;
+    }
+
+    #clock {
+        letter-spacing: 0;
+    }
+
+    .clock-controls {
+        flex-wrap: wrap;
+    }
+}
